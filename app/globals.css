@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Scrollbar styling */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  border-radius: 8px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, light-dark(hsl(0 0% 21.2%), hsl(0 0% 8%)), #0000 50%);
+  border-radius: 8px;
+  /* outline matches surface-1 */
+  border: 2px solid hsl(0 0% 0%);
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  /* surface-4 = gray-9 = hsl(0 0% 21.2%) */
+  background: hsl(0 0% 21.2%);
+  /* border matches surface-2 = gray-11 = hsl(0 0% 8%) */
+  border-color: hsl(0 0% 8%);
+}
+
+/* Firefox */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  /* thumb (surface-3), track (surface-1) */
+  scrollbar-color: hsl(0 0% 8%) #212529;
+}
+  
+  
+@media (hover: hover) {
+  .scrollbar-thin::-webkit-scrollbar {
+    opacity: 0.5;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar:hover {
+    opacity: 1;
+  }
+  
+  .scrollbar-thin:hover::-webkit-scrollbar-thumb {
+    background: rgb(156 163 175);
+  }
+}
+
+.sw-outline {
+  outline: 4px solid blue;
+  outline-offset: 4px;
+  animation: focus .5s linear alternate infinite;
+}
+
+.sw-anim {
+  animation: focus .5s linear alternate infinite;
+}
+
+@keyframes focus {
+  from {
+    outline-color: hsl(200 100% 50%);
+  }
+  to {
+    outline-color: hsl(200 100% 80%);
+  }
+}

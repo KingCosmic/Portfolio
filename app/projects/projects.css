@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css?family=Lato:400,900&display=swap');
+
+.zoom-container {
+  transition: transform 0.5s ease, top 0.5s ease, left 0.5s ease;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center center; /* important */
+}
+
+.zoom-container.zoomed {
+  position: fixed;
+  inset: 20;            /* fill viewport */
+  width: auto;          /* let inset control size */
+  height: auto;
+  margin: auto;         /* optional: center content */
+  z-index: 999;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+}
+
+h1 {
+  text-align: center;
+}
+
+.grid-item-footer-text {
+  width: 100%;
+  opacity: 0.75;
+  color: white;
+  padding: .5em;
+  background-color: black;
+  position: absolute;
+  margin: 0;
+  bottom: 0;
+}
+
+.content {
+  position: absolute;
+  top: 0;
+}
+
+.content h2,
+.content p {
+  margin: 0;
+  padding: 4px 4vw;
+}
+
+.content h2 {
+  padding-top: .6em;
+  font-weight: 400;
+  font-size: 2.5rem;
+  margin-top: 1em;
+}
+
+.content h2 strong {
+  font-weight: 900;
+}
+
+.content p {
+  font-size: 1.2rem;
+}
+
+.gallery-container {
+  display: grid;
+  grid-gap: .4em;
+  grid-template-areas: 
+    "pre-purchase-1 pre-purchase-1 pre-purchase-2 pre-purchase-2"
+    "featured-1 featured-2 featured-3 featured-4"
+    "featured-5 featured-6 featured-7 featured-8"
+    "new-release new-release new-release new-release"
+    "bestseller bestseller indie indie"
+    "core-game core-game budget budget"
+    "racing racing rpg rpg"
+    "mario mario dlc dlc"
+    "demo demo creative creative"
+    "all all all all";
+}
+
+.gallery-container .grid-item-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-container .grid-item,
+.gallery-container .pre-purchase-1,
+.gallery-container .pre-purchase-2,
+.gallery-container .featured-1,
+.gallery-container .featured-2,
+.gallery-container .featured-3,
+.gallery-container .featured-4,
+.gallery-container .featured-5,
+.gallery-container .featured-6,
+.gallery-container .featured-7,
+.gallery-container .featured-8,
+.gallery-container .new-release,
+.gallery-container .bestseller,
+.gallery-container .indie,
+.gallery-container .core-game,
+.gallery-container .budget,
+.gallery-container .racing,
+.gallery-container .rpg,
+.gallery-container .mario,
+.gallery-container .dlc,
+.gallery-container .demo,
+.gallery-container .creative,
+.gallery-container .all {
+  display: flex;
+  flex-direction: column;
+  background-size: cover;
+  width: 100%;
+  overflow: hidden;
+  -webkit-transition: all .5s;
+  -moz-transition: all .5s;
+  -o-transition: all .5s;
+  transition: all .5s;
+}
+
+.gallery-container .grid-item {
+  height: 100%;
+}
+
+.gallery-container .grid-item:hover,
+.gallery-container .grid-item:focus {
+  transform: scale(1.08);
+}
+
+/* Pre-purchase items */
+.gallery-container .pre-purchase-1,
+.gallery-container .pre-purchase-2 {
+  height: 270px;
+  font-size: 1.2rem;
+}
+
+.gallery-container .pre-purchase-1 {
+  grid-area: pre-purchase-1;
+}
+
+.gallery-container .pre-purchase-2 {
+  grid-area: pre-purchase-2;
+}
+
+/* Featured items */
+.gallery-container .featured-1,
+.gallery-container .featured-2,
+.gallery-container .featured-3,
+.gallery-container .featured-4,
+.gallery-container .featured-5,
+.gallery-container .featured-6,
+.gallery-container .featured-7,
+.gallery-container .featured-8 {
+  height: 120px;
+  font-size: 0.9rem;
+}
+
+.gallery-container .featured-1 { grid-area: featured-1; }
+.gallery-container .featured-2 { grid-area: featured-2; }
+.gallery-container .featured-3 { grid-area: featured-3; }
+.gallery-container .featured-4 { grid-area: featured-4; }
+.gallery-container .featured-5 { grid-area: featured-5; }
+.gallery-container .featured-6 { grid-area: featured-6; }
+.gallery-container .featured-7 { grid-area: featured-7; }
+.gallery-container .featured-8 { grid-area: featured-8; }
+
+/* Game categories */
+.gallery-container .game-category {
+  width: 100%;
+  height: 29vw;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: white;
+  background-position: bottom right;
+}
+
+.gallery-container .new-release {
+  min-height: 262px;
+  grid-area: new-release;
+  background-color: #201E29;
+}
+
+.gallery-container .bestseller,
+.gallery-container .indie,
+.gallery-container .core-game,
+.gallery-container .budget,
+.gallery-container .racing,
+.gallery-container .rpg,
+.gallery-container .mario,
+.gallery-container .dlc,
+.gallery-container .demo,
+.gallery-container .creative,
+.gallery-container .all {
+  min-height: 305px;
+}
+
+.gallery-container .bestseller {
+  grid-area: bestseller;
+  background-color: #0631D5;
+}
+
+.gallery-container .indie {
+  grid-area: indie;
+  background-color: #782769;
+}
+
+.gallery-container .core-game {
+  grid-area: core-game;
+  background-color: #181741;
+}
+
+.gallery-container .budget {
+  grid-area: budget;
+  background-color: #02833A;
+}
+
+.gallery-container .racing {
+  grid-area: racing;
+  background-color: #0A5335;
+}
+
+.gallery-container .rpg {
+  grid-area: rpg;
+  background-color: #8c312c;
+}
+
+.gallery-container .mario {
+  grid-area: mario;
+  background-color: #E60E19;
+}
+
+.gallery-container .dlc {
+  grid-area: dlc;
+  background-color: #221684;
+}
+
+.gallery-container .demo {
+  grid-area: demo;
+  background-color: #03479c;
+}
+
+.gallery-container .creative {
+  grid-area: creative;
+  background-color: #5E79D4;
+}
+
+.gallery-container .all {
+  grid-area: all;
+  background-color: #000000;
+}
+
+@media (max-width: 599px) {
+  .gallery-container {
+    grid-template-areas: 
+      "pre-purchase-1 pre-purchase-1 pre-purchase-1 pre-purchase-1"
+      "pre-purchase-2 pre-purchase-2 pre-purchase-2 pre-purchase-2"
+      "featured-1 featured-1 featured-2 featured-2"
+      "featured-3 featured-3 featured-4 featured-4"
+      "featured-5 featured-5 featured-6 featured-6"
+      "featured-7 featured-7 featured-8 featured-8"
+      "new-release new-release new-release new-release"
+      "bestseller bestseller bestseller bestseller"
+      "indie indie indie indie"
+      "core-game core-game core-game core-game"
+      "budget budget budget budget"
+      "racing racing racing racing"
+      "rpg rpg rpg rpg"
+      "mario mario mario mario"
+      "dlc dlc dlc dlc"
+      "demo demo demo demo"
+      "creative creative creative creative"
+      "all all all all";
+  }
+}

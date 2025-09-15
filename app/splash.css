@@ -1,0 +1,163 @@
+
+
+.container {
+  background-color: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.centered-container {
+  display: flex;
+}
+
+/* Logo */
+.logo {
+  margin-left: 15px;
+  display: flex;
+  flex-direction: column;
+  color: #FFF;
+  font-family: 'Arimo', sans-serif;
+  text-transform: uppercase;
+}
+
+.nintendo {
+  font-size: 32px;
+  transform: translateX(5px);
+  letter-spacing: 10px;
+}
+
+.logo .letters span {
+  font-size: 62px;
+  font-weight: bold;
+  line-height: 45px;
+  display: inline-block;
+  animation: 4s spin infinite;
+}
+
+/* Expanded @for loop */
+.logo .letters span:nth-child(1) {
+  animation-delay: 0.08s;
+}
+.logo .letters span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.logo .letters span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.logo .letters span:nth-child(4) {
+  animation-delay: 0.32s;
+}
+.logo .letters span:nth-child(5) {
+  animation-delay: 0.40s;
+}
+.logo .letters span:nth-child(6) {
+  animation-delay: 0.48s;
+}
+
+/* Animations */
+@keyframes snap-left {
+  9% {
+    transform: translateY(0px);
+  }
+  10% {
+    transform: translateY(10px);
+  }
+  15% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes snap-right {
+  8% {
+    transform: translateY(-45px);
+  }
+  10% {
+    transform: translateY(10px);
+  }
+  15% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes spin {
+  10% {
+    transform: rotateY(0deg);
+  }
+  15% {
+    transform: rotateY(180deg);
+  }
+  20% {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Responsive */
+@media screen and (max-width: 420px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .logo {
+    margin-left: 0;
+    margin-top: 15px;
+  }
+}
+
+
+.loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  width: 8em;
+  height: 8em;
+  border: 0.3em solid black;
+  padding: .2em;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  box-sizing: content-box;
+}
+.loader.loader-hide {
+    visibility: hidden;
+}
+.loader div {
+  background: transparent;
+  border: .2em solid #454138;
+  width: 3.6em;
+  height: 3.6em;
+}
+.square-1 {
+  animation: 2s linear 0s infinite backgroundChange;
+}
+.square-2 {
+  animation: 2s linear .5s infinite backgroundChange;
+}
+.square-3 {
+  animation: 2s linear 1.5s infinite backgroundChange;
+}
+.square-4 {
+  animation: 2s linear 1s infinite backgroundChange;
+}
+
+@keyframes backgroundChange {
+  0% {
+    
+  }
+  25% {
+    background: transparent;
+  }
+  50% {
+    background: #444;
+  }
+  75% {
+    background: transparent;
+  }
+  100% {
+    background: transparent;
+  }
+}

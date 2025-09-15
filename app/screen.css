@@ -1,0 +1,15 @@
+
+.active {
+  outline: 5px solid blue;
+  outline-offset: 5px;
+  animation: game-focus .5s linear alternate infinite;
+}
+
+@keyframes game-focus {
+  from {
+    outline-color: hsl(200 100% 50%);
+  }
+  to {
+    outline-color: hsl(200 100% 80%);
+  }
+}
