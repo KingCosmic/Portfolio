@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 
 import { useEffect, useState } from "react";
 import Splash from './Splash';
+import Link from 'next/link';
 
 export default function RootLayout({
   children,
@@ -90,9 +91,15 @@ export default function RootLayout({
             
             <div className="stick"></div>
             <div className="start"></div>
-            <div className="home"></div>
+            <Link href='/' className="home" aria-label="Home Button"></Link>
             <div className="shoulder r"></div>
           </div>
+        </div>
+
+        <div className='fixed bottom-10 left-0 w-full text-center text-lg p-2 text-gray-400'>
+          Click the Home Button to return to the main menu.
+          <br />
+          This Site is still under construction. Some pages may be incomplete.
         </div>
       </body>
     </html>

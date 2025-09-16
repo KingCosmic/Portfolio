@@ -24,10 +24,10 @@ export default function Profile() {
           <p className='text-base border-l-[3px] border-l-emerald-300 pl-1 text-emerald-300'>Profile</p>
         </div>
         <div className='w-full h-px bg-white my-2' />
-        <div className='p-2'>
+        <div className='p-2 cursor-pointer hover:bg-slate-800/50 transition-colors duration-300'>
           <p className='text-base pl-1'>Highlights</p>
         </div>
-        <div className='p-2'>
+        <div className='p-2 cursor-pointer hover:bg-slate-800/50 transition-colors duration-300'>
           <p className='text-base pl-1'>Personality</p>
         </div>
         <div className='w-full h-px bg-white my-2' />
@@ -67,7 +67,7 @@ export default function Profile() {
         </section>
 
         <p className='mt-2 p-2 text-sm'>
-          Technical Skills
+          Technical Skills (years experience)
         </p>
         <div className='w-full h-px bg-gray-700 mb-4' />
         <section className='flex flex-row gap-6 flex-wrap px-8'>
