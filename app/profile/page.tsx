@@ -1,30 +1,3 @@
-
-const skills = [
-  { title: 'javascript', years: 14, icon: 'url(/assets/icons/js.png)' },
-  { title: 'typescript', years: 6, icon: 'url(/assets/icons/ts.png)' },
-  { title: 'react', years: 6, icon: 'url(/assets/icons/react.png)' },
-  { title: 'nextjs', years: 4, icon: 'url(/assets/icons/nextjs.png)' },
-  { title: 'nodejs', years: 8, icon: 'url(/assets/icons/nodejs.png)' },
-  { title: 'express', years: 8, icon: 'url(/assets/icons/express.png)' },
-  { title: 'mongodb', years: 6, icon: 'url(/assets/icons/mongodb.png)' },
-  { title: 'sql', years: 4, icon: 'url(/assets/icons/sql.png)' },
-  { title: 'html', years: 14, icon: 'url(/assets/icons/html.png)' },
-  { title: 'css', years: 14, icon: 'url(/assets/icons/css.png)' },
-  { title: 'tailwindcss', years: 4, icon: 'url(/assets/icons/tailwindcss.png)' },
-  { title: 'git', years: 10, icon: 'url(/assets/icons/git.png)' },
-  { title: 'docker', years: 4, icon: 'url(/assets/icons/docker.png)' },
-]
-
-export default function Profile() {
-  return <div className="content-page">
-    <h1>Profile</h1>
-    <section className="profile-intro">
-      <img src="/assets/wootwoot.jpg" alt="" width="80" height="80"/>
-      <div><h2>Austyn Studdard</h2><p>Founder, BardsBallad</p><p>14 years of web development experience</p></div>
-    </section>
-    <h2 className="mt-5">Technical skills</h2>
-    <div className="skills-grid">
-      {skills.map(skill=><div key={skill.title} className="skill-tile"><img src={skill.icon.slice(4,-1)} alt=""/><div><strong>{skill.title}</strong><span>{skill.years} years</span></div></div>)}
-    </div>
-  </div>;
-}
+import Link from 'next/link';
+import {skills,summary} from '../data/career';
+export default function Profile(){return <div className="content-page portfolio-detail"><p className="eyebrow">PLAYER PROFILE / ABOUT</p><div className="profile-intro"><img src="/assets/wootwoot.jpg" alt="" width="80" height="80"/><div><h1>Austyn Studdard</h1><p>Full Stack Software Developer</p><p>Founder & Lead Developer, BardsBallad</p></div></div><p className="lede">{summary}</p><p className="profile-copy">I started programming at eleven and have spent the years since exploring how software can make complex ideas accessible. My work spans web applications, APIs, visual editors, game interfaces and reusable developer libraries. I enjoy bridging product design and implementation, building systems that are adaptable rather than hard-coded around a single use case.</p><div className="profile-highlights"><div><strong>10+ years</strong><span>Programming experience</span></div><div><strong>Full stack</strong><span>Web & application development</span></div><div><strong>Game tools</strong><span>UI, rendering & libraries</span></div></div><h2 className="section-heading">Technical toolkit</h2><div className="skill-groups">{skills.map(([label,value])=><section key={label}><h3>{label}</h3><div className="tech-tags">{value.split(', ').map(s=><span key={s}>{s}</span>)}</div></section>)}</div><h2 className="section-heading">Explore my work</h2><div className="action-links"><Link href="/projects">Project library</Link><Link href="/work">Experience</Link><Link href="/resume">Résumé</Link><a href="mailto:contact@austynstuddard.com">Contact me</a></div></div>}

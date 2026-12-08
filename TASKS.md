@@ -8,3 +8,8 @@
 - [ ] Manually verify on desktop and physical mobile devices.
 - [ ] Review experience claims and portfolio content with Austyn.
 - [ ] Deploy after review.
+- [x] Audit public repositories and curate nine portfolio entries.
+- [x] Expand profile, technical skills and career pages.
+- [x] Add downloadable one-page PDF and web résumé.
+- [ ] Verify career dates and claims with owner; update both PDF and web when corrected.
+- [ ] Verify new preview build, navigation and PDF delivery on mobile.

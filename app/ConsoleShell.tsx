@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
-const routes: Record<string, string> = {'/':'Home','/profile':'Profile','/projects':'Projects','/work':'Experience','/offline':'Sleep mode'};
+const routes: Record<string, string> = {'/':'Home','/profile':'Profile','/projects':'Projects','/work':'Experience','/resume':'Résumé','/offline':'Sleep mode'};
 
 export default function ConsoleShell({children}: {children: React.ReactNode}) {
   const pathname = usePathname();
