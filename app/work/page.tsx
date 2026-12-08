@@ -64,11 +64,12 @@ const Expierences = [
 
 export default function WorkPage() {
   return (
-    <div className="w-full h-full flex text-base p-4 overflow-y-scroll scrollbar-thin">
+    <div className="content-page">
+      <h1>Work experience</h1>
       <div>
         {Expierences.map((exp, index) => (
           <div key={index} className="mb-6">
-            <h2 className="text-2xl font-semibold text-blue-500 mb-1">
+            <h2 className="text-2xl font-semibold text-sky-300 mb-1">
               <a href={exp.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
                 {exp.company}
               </a>
