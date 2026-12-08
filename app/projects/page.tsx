@@ -1,88 +1,22 @@
-'use client'
-
-import { useState } from 'react';
-import './projects.css'
-
-/* Array of Projects I can openly speak about and share code. */
-const OSProjects = [
-  {
-    title:"BardsBallad",
-    categories: ['Web Dev', 'backend'],
-    photo:"/assets/projects/bardsballad.png",
-    link: 'https://bardsballad.com',
-  },
-  {
-    title: 'TinyQuotes',
-    categories: ['Web Dev'],
-    photo: '/assets/projects/tinyquotes.png',
-    link: 'https://github.com/KingCosmic/tinyquotes'
-  },
-  {
-    title: 'Vanguard',
-    categories: ['Game Dev'],
-    photo: '/assets/projects/vanguard.png',
-    link: 'https://github.com/KingCosmic/Vanguard'
-  }
-];
-
-/* Array of Projects I can speak about but not share code. */
-const PrivateProjects = [
-  {
-    title: 'Marketing Services',
-    categories: ['backend'],
-    years: 2,
-    icon: 'url(/assets/projects/bb.png)',
-    description: 'A RESTful API built with Node.js and Express, utilizing MongoDB for data storage. It features user authentication, AWS Integration. The API is designed to support a inhouse marketing team, providing endpoints and ui for email creation, email list management, and testing.',
-  },
-]
-
-// Array of Category
-const gameCategories = [
-  {
-    title: 'All',
-  },
-  {
-    title: 'Game Dev',
-  },
-  {
-    title: 'Web Dev',
-  },
-];
-
-function GameCategory(props: any) {
-  const { className, title, filter, setFilter } = props;
-    return (
-      <div
-        className={`border border-blue-950 p-2 text-xl ${filter == title ? 'bg-blue-500' : 'bg-gray-600 hover:bg-blue-300 hover:text-black cursor-pointer'} transition-colors duration-300 ease-in-out`}
-        onClick={() => setFilter(title)}
-      >
-        <h2>{title}</h2>
-      </div>
-    )
-}
-
-function GridItem(props: any) {
-  const { photo, title } = props;
-  return (
-    <div>
-      <div className='w-full h-56 bg-contain bg-center bg-no-repeat' style={{backgroundImage: `url("${photo}")`}} />
-      <p className=''>{title}</p>
-   </div>
-  )
-} 
-
-export default function ProjectsPage() {
-  const [filter, setFilter] = useState('All');
-
-  return (
-    <div className='w-full h-full flex flex-row'>
-      <div className='w-3/12 h-full p-4 overflow-y-scroll scrollbar-thin flex flex-col gap-4'>
-        { gameCategories.map((category, index) => <GameCategory key={index} {...category} filter={filter} setFilter={setFilter} /> )}
-      </div>
-
-      <div className='w-9/12 h-full p-4 bg-slate-950/50 overflow-y-scroll scrollbar-thin grid grid-cols-2 gap-4'>
-        { OSProjects.filter(proj => filter != 'All' ? proj.categories.includes(filter) : true).map((item, index) => <GridItem key={index} {...item} /> )}
-      </div>
-    </div>
-  )
+'use client';
+import {useState} from 'react';
+import {projects} from '../data/projects';
+const filters=['All','Applications','Developer tools','Game prototypes'];
+export default function ProjectsPage(){
+ const [filter,setFilter]=useState('All');
+ const [expanded,setExpanded]=useState<string|null>(null);
+ const shown=projects.filter(p=>filter==='All'||p.category===filter);
+ return <div className="content-page portfolio-detail">
+  <p className="eyebrow">PROJECT LIBRARY / {projects.length} ENTRIES</p><h1>Selected projects</h1>
+  <p className="lede">Products, reusable tools and experiments in web and game development. Explore the engineering behind each project.</p>
+  <div className="project-filters" aria-label="Project filters">{filters.map(f=><button type="button" key={f} aria-pressed={f===filter} onClick={()=>{setFilter(f);setExpanded(null)}}>{f}</button>)}</div>
+  <div className="showcase-grid">{shown.map(p=><article key={p.id} className={'showcase-card '+(p.id==='bardsballad'?'flagship':'')}>
+   <div className="showcase-head">{p.image?<img src={p.image} alt="" width="80" height="80"/>:<div aria-hidden="true" className="project-monogram">{p.mark}</div>}<div><p className="eyebrow">{p.status}</p><h2>{p.title}</h2><p>{p.summary}</p></div></div>
+   <div className="tech-tags">{p.tech.map(t=><span key={t}>{t}</span>)}</div>
+   <button className="detail-toggle" aria-expanded={expanded===p.id} aria-controls={'details-'+p.id} onClick={()=>setExpanded(expanded===p.id?null:p.id)}>{expanded===p.id?'Hide engineering details':'Engineering details'} <span aria-hidden="true">{expanded===p.id?'−':'+'}</span></button>
+   {expanded===p.id&&<ul className="project-details" id={'details-'+p.id}>{p.details.map(d=><li key={d}>{d}</li>)}</ul>}
+   <div className="action-links">{p.links.map(([label,url])=><a href={url} key={url} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}</div>
+  </article>)}</div>
+  <a className="text-link" href="https://github.com/KingCosmic" target="_blank" rel="noopener noreferrer">Explore more repositories on GitHub ↗</a>
+ </div>;
 }
